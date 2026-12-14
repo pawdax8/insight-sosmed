@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catatan Insight Sosmed</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2330;--mut:#5d6575;--ac:#3b4fd8;--soft:#eceefd;--line:#e3e1da}
+@media(prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--ink:#eceef4;--mut:#a5acbd;--ac:#9aa8ff;--soft:#262b45;--line:#2e3240}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main,header{max-width:720px;margin:auto;padding:16px}
+h1{margin:12px 0 4px;font-size:1.7rem;line-height:1.25}
+h2{margin:32px 0 12px;font-size:1.25rem}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;z-index:1}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ac);background:var(--soft);padding:6px 14px;border-radius:99px;font-size:.9rem}
+section{scroll-margin-top:60px}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+ul,ol{padding-left:20px;margin:8px 0}
+.f{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-family:ui-monospace,monospace;font-size:.88rem}
+.ex{border-left:4px solid var(--ac);padding-left:10px}
+input,select,textarea,button{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:6px}
+button{background:var(--ac);color:var(--bg);border:0;font-weight:700;cursor:pointer}
+output{display:block;font-size:2rem;font-weight:800;color:var(--ac);margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Catatan Formula Insight Sosmed</h1>
+<p class="mut">Pegangan cepat menyusun laporan social media specialist.</p>
+</header>
+<nav><a href="#rumus">Rumus insight</a><a href="#hitung">Kalkulator</a><a href="#metrik">Metrik</a><a href="#ide">10 ide</a><a href="#laporan">Struktur</a></nav>
+<main>
+
+<section id="rumus">
+<h2>Rumus menulis insight</h2>
+<div class="card">
+<div class="f">Insight = Data + Penyebab + Dampak + Aksi</div>
+<p class="ex">Contoh: Audiens paling aktif 20.00–22.00 (data) dan banyak bertanya soal harga (penyebab/kebutuhan), sehingga konten edukasi harga berpotensi menaikkan save dan DM (dampak). Jadwalkan konten harga di jam tersebut (aksi).</p>
+</div>
+<div class="card">
+<p><b>Buat insight sendiri</b></p>
+<input id="d" placeholder="Data: apa yang terjadi?">
+<input id="p" placeholder="Penyebab: kenapa?">
+<input id="m" placeholder="Dampak: apa artinya?">
+<input id="a" placeholder="Aksi: langkah berikutnya?">
+<textarea id="hasil" rows="6" readonly placeholder="Hasil muncul di sini"></textarea>
+<button id="salin" type="button">Salin insight</button>
+</div>
+</section>
+
+<section id="hitung">
+<h2>Kalkulator metrik</h2>
+<div class="card">
+<select id="jenis" aria-label="Pilih metrik"></select>
+<div class="f" id="teks"></div>
+<input id="x" type="number" min="0" inputmode="decimal">
+<input id="y" type="number" min="0" inputmode="decimal">
+<output id="out">–</output>
+</div>
+</section>
+
+<section id="metrik">
+<h2>Daftar rumus metrik</h2>
+<div id="daftar"></div>
+</section>
+
+<section id="ide">
+<h2>10 ide insight</h2>
+<div id="ide-list"></div>
+</section>
+
+<section id="laporan">
+<h2>Struktur laporan</h2>
+<div class="card"><ol>
+<li><b>Executive summary</b>: 3 insight utama + 3 rekomendasi.</li>
+<li><b>KPI snapshot</b>: metrik utama vs target.</li>
+<li><b>Insight per area</b>: audience, content, engagement, funnel, competitor.</li>
+<li><b>Top &amp; bottom content</b>: apa pelajarannya.</li>
+<li><b>Risiko &amp; opportunity</b>: sentimen negatif, trend, gap kompetitor.</li>
+<li><b>Rekomendasi &amp; next action</b>: owner, deadline, ekspektasi dampak.</li>
+</ol></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+// [nama, rumus, label A, label B, pengali, satuan]  hasil = A / B x pengali
+const M=[
+["Engagement rate (reach)","(Like+Komen+Share+Save) ÷ Reach × 100%","Total interaksi","Reach",100,"%"],
+["Engagement rate (follower)","Total interaksi ÷ Follower × 100%","Total interaksi","Follower",100,"%"],
+["Save rate","Save ÷ Reach × 100%","Save","Reach",100,"%"],
+["Share rate","Share ÷ Reach × 100%","Share","Reach",100,"%"],
+["Hook rate (3 detik)","View 3 detik ÷ Impresi × 100%","View 3 detik","Impresi",100,"%"],
+["Retensi video","Rata-rata watch time ÷ Durasi × 100%","Rata-rata watch time (detik)","Durasi video (detik)",100,"%"],
+["Profile visit rate","Profile visit ÷ Reach × 100%","Profile visit","Reach",100,"%"],
+["CTR link","Klik link ÷ Impresi × 100%","Klik link","Impresi",100,"%"],
+["Conversion rate","Lead/checkout ÷ Klik × 100%","Lead atau checkout","Klik link",100,"%"],
+["Pertumbuhan follower","(Follower baru − unfollow) ÷ Follower awal × 100%","Follower baru dikurangi unfollow","Follower awal",100,"%"],
+["Response rate","Pesan dijawab ÷ Pesan masuk × 100%","Pesan dijawab","Pesan masuk",100,"%"],
+["Share of voice","Mention brand ÷ Total mention (brand + kompetitor) × 100%","Mention brand","Total mention",100,"%"],
+["Cost per result","Biaya iklan ÷ Jumlah hasil","Biaya iklan (Rp)","Jumlah hasil",1,"Rp"],
+["ROAS","Pendapatan dari iklan ÷ Biaya iklan","Pendapatan (Rp)","Biaya iklan (Rp)",1,"x"]];
+
+M.forEach(([n,r],i)=>{
+  $("jenis").add(new Option(n,i));
+  $("daftar").insertAdjacentHTML("beforeend",`<details><summary>${n}</summary><div class="f">${r}</div></details>`);
+});
+
+function hitung(){
+  const [,r,A,B,k,s]=M[$("jenis").value];
+  $("teks").textContent=r;
+  for(const [el,l] of [[$("x"),A],[$("y"),B]]){el.placeholder=l;el.setAttribute("aria-label",l)}
+  const a=$("x").value,b=Number($("y").value);
+  if(a===""||b<=0){$("out").textContent="–";return}
+  let v=Number(a)/b*k;
+  if($("jenis").selectedOptions[0].text.startsWith("Pertumbuhan"))v=Number(a)/b*100;
+  const t=v.toLocaleString("id-ID",{maximumFractionDigits:2});
+  $("out").textContent=s==="Rp"?"Rp"+t:t+s;
+}
+$("jenis").onchange=()=>{$("x").value=$("y").value="";hitung()};
+$("x").oninput=$("y").oninput=hitung;
+// pertumbuhan bisa negatif
+$("x").removeAttribute("min");
+hitung();
+
+const I=[
+["Audience insight",["Siapa paling engage: demografi, minat, jam aktif","Pertanyaan atau pain point berulang di komentar dan DM"],"Audiens aktif 20.00–22.00 dan banyak bertanya harga."],
+["Content pillar performance",["Bandingkan edukasi, promo, hiburan, behind the scene, testimoni","Cek reach, save, share, watch time, CTR, komentar berkualitas","Tentukan pillar untuk awareness dan conversion"]],
+["Hook & format",["Cek 3 detik pertama, jenis hook, caption, CTA, hashtag","Cari pola pembeda konten top dan bottom"],"Video berhook pertanyaan + demo produk punya watch time 2x lebih tinggi."],
+["Kualitas engagement",["Sentimen: positif, negatif, netral","Rasio pertanyaan, pujian, keluhan","Topik pemicu diskusi"]],
+["Funnel sosmed",["Reach → profile visit → klik link → lead/WA/checkout","Cari titik bocor: viral tapi tanpa klik?"]],
+["Competitor benchmark",["Frekuensi posting, format dominan, top content","Cari gap topik dan format","Bandingkan engagement rate dan angle, bukan hanya follower"]],
+["Trend & culture",["Audio dan topik yang relevan dengan brand","Mana trend yang berhasil dan mana yang dipaksakan"],"Trend X efektif hanya jika dikaitkan dengan use case produk."],
+["Community health",["Response time dan DM belum dijawab","Keluhan berulang dan kata kunci negatif yang naik","Superfan yang sering share atau komen positif"]],
+["Paid vs organic",["Bagaimana performa konten organic yang di-boost?","Paid membantu organic atau menutupi konten lemah?","Bandingkan cost per result dengan kualitas engagement"]],
+["Eksperimen A/B",["Catat format, hook, CTA, waktu posting, caption","Tulis hasil, learning, rekomendasi berikutnya"]]];
+
+$("ide-list").innerHTML=I.map(([j,p,c],i)=>`<details${i?"":" open"}><summary>${i+1}. ${j}</summary><ul>${p.map(t=>`<li>${t}</li>`).join("")}</ul>${c?`<p class="ex">Contoh: ${c}</p>`:""}</details>`).join("");
+
+const F=["d","p","m","a"],L=["Data","Penyebab","Dampak","Aksi"];
+F.forEach(id=>$(id).oninput=()=>{
+  $("hasil").value=F.map((f,i)=>$(f).value.trim()&&`${L[i]}: ${$(f).value.trim()}`).filter(Boolean).join("\n");
+});
+$("salin").onclick=async()=>{
+  if(!$("hasil").value)return;
+  try{await navigator.clipboard.writeText($("hasil").value)}
+  catch(e){$("hasil").select();document.execCommand("copy")}
+  $("salin").textContent="Tersalin ✓";
+  setTimeout(()=>$("salin").textContent="Salin insight",1500);
+};
+</script>
+</body>
+</html>
